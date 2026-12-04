@@ -28,3 +28,11 @@ test('budget guides respect price limits and prefer photographed options', () =>
   const cars = [vehicle('photo', 'Jetta'), vehicle('none', 'Golf', {image: ''}), vehicle('expensive', 'Atlas', {price: 30000})];
   assert.deepEqual(selectGuideVehicles('used-car-financing-rates-pei', cars, true).map(v => v.vin), ['photo', 'none']);
 });
+
+test('Taos comparison cards remain model-scoped, diverse and freshness-gated', () => {
+  const result = selectGuideVehicles('used-taos-vs-tiguan-pei', [...stock, vehicle('other', 'Taos', {make: 'Other'}), vehicle('sold', 'Taos', {status: 'sold'})], true);
+  assert.deepEqual(result.slice(0, 2).map(v => v.model), ['Tiguan', 'Taos']);
+  assert.ok(result.every(v => v.make === 'Volkswagen' && ['Tiguan', 'Taos'].includes(v.model) && v.status === 'active'));
+  assert.deepEqual(selectGuideVehicles('used-taos-vs-tiguan-pei', stock, false), []);
+  assert.deepEqual(selectGuideVehicles('used-taos-vs-tiguan-pei', [vehicle('a', 'Atlas')], true), []);
+});

@@ -19,7 +19,7 @@
     ],
     "note": "Record concerns rather than diagnosing them. Stop the drive safely if the vehicle feels unsafe, and ask the seller to arrange professional assessment.",
     "next": "Keep any unresolved safety or condition question separate from your preference score. Ask for inspection findings and written answers before committing.",
-    "guides": ["used-car-test-drive-checklist-pei", "questions-to-ask-about-used-car-listing-pei", "used-sedan-vs-compact-suv-pei"],
+    "guides": ["used-car-test-drive-checklist-pei", "questions-to-ask-about-used-car-listing-pei", "used-sedan-vs-compact-suv-pei", "used-taos-vs-tiguan-pei"],
     "related": [{"label":"Plan your PEI test drive","href":"/guides/used-car-test-drive-checklist-pei"},{"label":"Choose a vehicle to view","href":"/used-cars-charlottetown"},{"label":"Request a test drive","href":"/#test-drive"}],
     "sources": [{"label":"Office of Consumer Affairs: buying or leasing a vehicle","href":"https://www.ised-isde.canada.ca/site/office-consumer-affairs/en/buying-and-leasing-big-ticket-items/buying-or-leasing-vehicle"}]
   },
@@ -45,7 +45,7 @@
     ],
     "note": "A checked box means reviewed, not approved. Keep a written list of work needed and ask who will complete and pay for it before purchase.",
     "next": "Take your observations to an independent mechanic and ask for written findings. Compare any recommended work with your budget and the seller's written agreement.",
-    "guides": ["pei-mvi-vs-prepurchase-inspection", "used-truck-inspection-checklist-pei", "high-kilometre-used-car-pei", "used-car-winter-readiness-pei", "read-a-vehicle-history-report", "used-volkswagen-checklist-pei", "used-subaru-buying-checklist-pei"],
+    "guides": ["pei-mvi-vs-prepurchase-inspection", "used-truck-inspection-checklist-pei", "high-kilometre-used-car-pei", "used-car-winter-readiness-pei", "read-a-vehicle-history-report", "used-volkswagen-checklist-pei", "used-subaru-buying-checklist-pei", "used-car-lien-check-pei", "buy-used-car-out-of-province-pei"],
     "related": [{"label":"Understand MVI versus a pre-purchase inspection","href":"/guides/pei-mvi-vs-prepurchase-inspection"},{"label":"Inspect a used truck","href":"/guides/used-truck-inspection-checklist-pei"},{"label":"Browse current used vehicles","href":"/used"}],
     "sources": [{"label":"Government of PEI: motor vehicle inspections","href":"https://www.princeedwardisland.ca/en/information/transportation-and-infrastructure/motor-vehicle-inspections-mvi"},{"label":"Transport Canada: checking vehicle recalls","href":"https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/importance-having-recalled-vehicles-repaired"}]
   },
@@ -73,7 +73,7 @@
     ],
     "note": "This worksheet does not calculate a payment or recommend a finance product. Use the actual written purchase and financing documents for a decision.",
     "next": "Choose the vehicles that meet your requirements, then book viewings. You can also use DrivePEI's online comparison tool to shortlist current listings before printing this sheet.",
-    "guides": ["used-tiguan-vs-atlas-pei", "used-sedan-vs-compact-suv-pei", "used-suv-buying-guide-pei", "buying-a-used-car-in-pei", "compare-used-car-financing-offers", "buying-a-used-hybrid-in-pei", "dealer-vs-kijiji-used-car-pei"],
+    "guides": ["used-tiguan-vs-atlas-pei", "used-sedan-vs-compact-suv-pei", "used-suv-buying-guide-pei", "buying-a-used-car-in-pei", "compare-used-car-financing-offers", "buying-a-used-hybrid-in-pei", "dealer-vs-kijiji-used-car-pei", "used-taos-vs-tiguan-pei", "used-car-warranty-pei", "buy-used-car-out-of-province-pei"],
     "related": [{"label":"Compare current listings online","href":"/compare"},{"label":"Compare Tiguan and Atlas-family SUVs","href":"/guides/used-tiguan-vs-atlas-pei"},{"label":"Compare written financing offers","href":"/guides/compare-used-car-financing-offers"}],
     "sources": [{"label":"Office of Consumer Affairs: buying or leasing a vehicle","href":"https://www.ised-isde.canada.ca/site/office-consumer-affairs/en/buying-and-leasing-big-ticket-items/buying-or-leasing-vehicle"}]
   }

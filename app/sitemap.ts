@@ -19,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/used-cars-charlottetown',
     '/used-cars-summerside-pei',
     '/used-trucks-pei',
+    '/used-volkswagen-taos-pei',
+    '/used-volkswagen-jetta-pei',
     '/used-volkswagen-tiguan-pei',
     '/used-volkswagen-atlas-pei',
     '/used-honda-pei',

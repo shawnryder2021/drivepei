@@ -2,6 +2,7 @@ import type { Vehicle } from './vehicle';
 
 // Keep topic-specific guides scoped even when their matching inventory sells out.
 export const guideInventoryTopics: Record<string, string> = {
+  'used-taos-vs-tiguan-pei': 'taos-tiguan',
   'used-truck-inspection-checklist-pei': 'trucks',
   'used-tiguan-vs-atlas-pei': 'tiguan-atlas',
   'used-suv-buying-guide-pei': 'suvs',
@@ -24,6 +25,7 @@ export function guideInventoryConfig(slug: string) {
   const configs: Record<string, { title: string; href: string; matches: (v: Vehicle) => boolean }> = {
     all: { title: 'Explore current used vehicles', href: '/used', matches: () => true },
     trucks: { title: 'Put the checklist to work on these trucks', href: '/used-trucks-pei', matches: v => /truck|pickup/i.test(v.body) },
+    'taos-tiguan': { title: 'Compare current Taos and Tiguan SUVs', href: '/used-volkswagen-taos-pei', matches: v => v.make === 'Volkswagen' && ['Taos', 'Tiguan'].includes(v.model) },
     'tiguan-atlas': { title: 'Compare current Tiguan and Atlas-family SUVs', href: '/used-volkswagen-atlas-pei', matches: v => v.make === 'Volkswagen' && ['Tiguan', 'Atlas', 'Atlas Cross Sport'].includes(v.model) },
     suvs: { title: 'Explore current used SUVs', href: '/used-suvs-pei', matches: v => /suv/i.test(v.body) },
     awd: { title: 'Explore current AWD and 4WD vehicles', href: '/used-awd-pei', matches: v => /all|four|4|awd/i.test(v.drivetrain) },

@@ -7,6 +7,62 @@ export type GuideShoppingLinks = {
 };
 
 export const guideShoppingLinks: Record<string, GuideShoppingLinks> = {
+"used-taos-vs-tiguan-pei": {
+  "afterSection": 1,
+  "intro": "Start your side-by-side comparison with",
+  "links": [
+    {
+      "label": "current Taos listings",
+      "href": "/used-volkswagen-taos-pei"
+    },
+    {
+      "label": "current Tiguan listings",
+      "href": "/used-volkswagen-tiguan-pei"
+    }
+  ]
+},
+"used-car-lien-check-pei": {
+  "afterSection": 1,
+  "intro": "Choose a specific vehicle to ask about from",
+  "links": [
+    {
+      "label": "current Charlottetown listings",
+      "href": "/used-cars-charlottetown"
+    },
+    {
+      "label": "vehicles under $25,000",
+      "href": "/used-cars-under-25000-pei"
+    }
+  ]
+},
+"used-car-warranty-pei": {
+  "afterSection": 1,
+  "intro": "Request the written coverage for a vehicle in",
+  "links": [
+    {
+      "label": "current Volkswagen inventory",
+      "href": "/used-volkswagen-pei"
+    },
+    {
+      "label": "the full used selection",
+      "href": "/used"
+    }
+  ]
+},
+"buy-used-car-out-of-province-pei": {
+  "afterSection": 1,
+  "intro": "Set a local price and equipment benchmark using",
+  "links": [
+    {
+      "label": "current PEI used inventory",
+      "href": "/used"
+    },
+    {
+      "label": "vehicles under $25,000",
+      "href": "/used-cars-under-25000-pei"
+    }
+  ]
+},
 
   "pei-used-car-bill-of-sale-checklist": {
     "afterSection": 1,
