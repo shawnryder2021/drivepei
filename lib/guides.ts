@@ -1,3 +1,5 @@
+import { decemberGuides } from './guides-december.ts';
+
 export type GuideSection = {
   heading: string;
   paragraphs?: string[];
@@ -21,6 +23,7 @@ export type Guide = {
 };
 const date = '2026-09-25';
 export const guides: Guide[] = [
+...decemberGuides,
 {
   "slug": "used-taos-vs-tiguan-pei",
   "title": "Used Taos vs. Tiguan in PEI: which fits your drive?",

@@ -1,5 +1,14 @@
 // In-article paths from each guide to relevant live inventory. Query links use
 // the filters on /used; category pages keep their own canonical URLs.
+export const guideFurtherReading: Record<string, { label: string; href: string }[]> = {
+  'buying-a-used-hybrid-in-pei': [{ label: 'Compare battery-electric ownership and charging on PEI', href: '/guides/buying-used-electric-car-pei' }],
+  'used-car-winter-readiness-pei': [{ label: 'Plan used-EV winter trips and charging', href: '/guides/buying-used-electric-car-pei' }],
+  'buying-a-used-car-in-pei': [{ label: 'Build a first-car shortlist and viewing plan', href: '/guides/first-used-car-pei' }],
+  'understanding-used-car-payments': [{ label: 'Budget for maintenance beyond the payment', href: '/guides/used-car-maintenance-budget-pei' }],
+  'high-kilometre-used-car-pei': [{ label: 'Build a first-year service and repair budget', href: '/guides/used-car-maintenance-budget-pei' }],
+  'used-car-warranty-pei': [{ label: 'Separate covered repairs from routine maintenance costs', href: '/guides/used-car-maintenance-budget-pei' }],
+};
+
 export type GuideShoppingLinks = {
   afterSection: number;
   intro: string;
@@ -7,6 +16,9 @@ export type GuideShoppingLinks = {
 };
 
 export const guideShoppingLinks: Record<string, GuideShoppingLinks> = {
+  'buying-used-electric-car-pei': { afterSection: 1, intro: 'Compare charging needs and running costs against', links: [{ label: 'current electric listings', href: '/used?q=Electric' }, { label: 'hybrid inventory matches', href: '/used?q=Hybrid' }] },
+  'first-used-car-pei': { afterSection: 1, intro: 'Build a realistic first-car shortlist from', links: [{ label: 'vehicles under $25,000', href: '/used-cars-under-25000-pei' }, { label: 'current Jetta listings', href: '/used-volkswagen-jetta-pei' }] },
+  'used-car-maintenance-budget-pei': { afterSection: 1, intro: 'Request records and compare ownership costs for', links: [{ label: 'current used SUVs', href: '/used-suvs-pei' }, { label: 'vehicles under $25,000', href: '/used-cars-under-25000-pei' }] },
 "used-taos-vs-tiguan-pei": {
   "afterSection": 1,
   "intro": "Start your side-by-side comparison with",

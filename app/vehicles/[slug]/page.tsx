@@ -236,6 +236,8 @@ export default async function VehiclePage({ params }: Props) {
             <div>
               <Link href="/guides/questions-to-ask-about-used-car-listing-pei">Before you visit: questions for this listing <ArrowUpRight size={16}/></Link>
               <Link href="/guides/used-car-warranty-pei">What coverage applies to this vehicle? <ArrowUpRight size={16}/></Link>
+              <Link href="/guides/used-car-maintenance-budget-pei">Plan maintenance and ownership costs <ArrowUpRight size={16}/></Link>
+              {/^(electric|electricity|bev|battery electric)$/i.test(v.fuel.trim()) && <Link href="/guides/buying-used-electric-car-pei">PEI used-EV charging and battery checklist <ArrowUpRight size={16}/></Link>}
               <Link href="/guides/used-car-lien-check-pei">Lien checks and purchase documents <ArrowUpRight size={16}/></Link>
               {v.make.toLowerCase() === 'volkswagen' && v.model.toLowerCase() === 'taos' && <Link href="/used-volkswagen-taos-pei">Compare current Taos SUVs <ArrowUpRight size={16}/></Link>}
               {v.make.toLowerCase() === 'volkswagen' && ['jetta', 'jetta gli'].includes(v.model.toLowerCase()) && <Link href="/used-volkswagen-jetta-pei">Compare Jetta and GLI listings <ArrowUpRight size={16}/></Link>}

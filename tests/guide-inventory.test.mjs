@@ -5,6 +5,14 @@ import { selectGuideVehicles } from '../lib/guide-inventory.ts';
 const vehicle = (vin, model, overrides = {}) => ({ vin, model, make: 'Volkswagen', body: 'SUV', price: 20000, status: 'active', image: 'https://example.com/photo.jpg', ...overrides });
 const stock = [vehicle('t1', 'Tiguan'), vehicle('t2', 'Tiguan'), vehicle('a', 'Atlas'), vehicle('c', 'Atlas Cross Sport'), vehicle('x', 'Taos')];
 
+test('EV guide cards show electric powertrains and never substitute gas or hybrid stock', () => {
+  const ev = vehicle('ev', 'ID.4', {fuel: 'Electric'});
+  const hybrid = vehicle('hybrid', 'Hybrid', {fuel: 'Hybrid'});
+  assert.deepEqual(selectGuideVehicles('buying-used-electric-car-pei', [...stock, hybrid, ev], true), [ev]);
+  assert.deepEqual(selectGuideVehicles('buying-used-electric-car-pei', [...stock, hybrid], true), []);
+  assert.deepEqual(selectGuideVehicles('buying-used-electric-car-pei', [ev], false), []);
+});
+
 test('comparison cards cover different matching models and exclude unrelated stock', () => {
   assert.deepEqual(selectGuideVehicles('used-tiguan-vs-atlas-pei', stock, true).map(v => v.model), ['Tiguan', 'Atlas', 'Atlas Cross Sport']);
 });

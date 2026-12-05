@@ -67,7 +67,7 @@ export function InventoryExplorer({
     () =>
       vehicles
         .filter((v) => {
-          const text = `${v.year} ${v.make} ${v.model} ${v.trim}`.toLowerCase();
+          const text = `${v.year} ${v.make} ${v.model} ${v.trim} ${v.fuel}`.toLowerCase();
           const estimated =
             apr !== ''
               ? (calculatePayment(v.price, Number(apr), Number(term)) * 12) / 26

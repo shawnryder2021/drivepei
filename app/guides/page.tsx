@@ -6,7 +6,7 @@ import { guides, type Guide } from '@/lib/guides';
 export const metadata: Metadata = {
   title: 'PEI Used-Car Buying Guides',
   description:
-    'Explore DrivePEI guides to choosing, inspecting and financing a used vehicle in Prince Edward Island, including winter readiness, hybrids and PEI MVI.',
+    'PEI used-car guides for first-time buyers: compare vehicles, EV charging, winter readiness, inspection, maintenance costs, financing and registration.',
   alternates: { canonical: '/guides' },
   openGraph: {
     title: 'PEI Used-Car Buying Guides | DrivePEI',

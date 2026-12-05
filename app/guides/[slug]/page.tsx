@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { guideBySlug, guides } from '@/lib/guides';
 import { resourcesForGuide } from '@/lib/buyer-resources';
 import { GuideInventory } from '@/components/GuideInventory';
-import { guideShoppingLinks } from '@/lib/guide-shopping-links';
+import { guideShoppingLinks, guideFurtherReading } from '@/lib/guide-shopping-links';
 
 export const revalidate = 900;
 
@@ -69,6 +69,7 @@ export default async function GuidePage({ params }: Props) {
         {shopping?.afterSection === index && <div className="guide-shop-inline">
           <span className="eyebrow">COMPARE LIVE LISTINGS</span>
           <p>{shopping.intro} <Link href={shopping.links[0].href}>{shopping.links[0].label}</Link> or <Link href={shopping.links[1].href}>{shopping.links[1].label}</Link>.</p>
+          {guideFurtherReading[guide.slug]?.map(link => <p key={link.href}><Link href={link.href}>{link.label} →</Link></p>)}
         </div>}
       </Fragment>)}
       {guide.faq && <section className="buyer-faq"><h2>Questions from PEI buyers</h2>{guide.faq.map(item => <div key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}</section>}
