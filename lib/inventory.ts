@@ -8,10 +8,12 @@ import { type Vehicle } from './vehicle';
 export { money, number, slugFor, vehicleTitle } from './vehicle';
 export type { Vehicle } from './vehicle';
 export const FEED_URL =
-  'https://docs.google.com/spreadsheets/d/1-idQTKeecBJFvvY9WohEFVQLS4Ger5ukFli38DvFXI8/gviz/tq?tqx=out:csv&sheet=Used%20Inventory';
+  'https://docs.google.com/spreadsheets/d/1ZYKIN7byxU3oGvCnLUtpOoLIlwxJ_0wdrP3YICoVWxQ/gviz/tq?tqx=out:csv&sheet=Used%20Inventory';
 const numeric = (value: string) =>
   Number(String(value || '').replace(/[^0-9.]/g, '')) || 0;
 const clean = (value: string) => String(value || '').trim();
+const firstValue = (row: Record<string, string>, ...keys: string[]) =>
+  keys.map((key) => clean(row[key])).find(Boolean) || '';
 const approvedPhotos = photoPolicy as Record<string, number[]>;
 function photoAtAngle(raw: string, angle: number) {
   try {
@@ -40,35 +42,39 @@ function curatedImage(vin: string, raw: string) {
   return first ? photoAtAngle(raw, first) : '';
 }
 export function normalizeRow(row: Record<string, string>): Vehicle | null {
-  const make = clean(row.Make);
-  const status = clean(row.Status);
-  const vin = clean(row.VIN).toUpperCase();
+  const make = firstValue(row, 'Make');
+  const status = firstValue(row, 'Status');
+  const vin = firstValue(row, 'VIN').toUpperCase();
   if (
     !make ||
-    status.toLowerCase() !== 'active' ||
+    !/^(active|in stock)$/i.test(status) ||
     !/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)
   )
     return null;
-  const price = numeric(row.Price);
+  const price = numeric(firstValue(row, 'Price'));
   if (!price) return null;
   return {
     vin,
-    stock: clean(row['Stock Number']),
-    year: numeric(row.Year),
+    stock: firstValue(row, 'Stock Number', 'Stock #'),
+    year: numeric(firstValue(row, 'Year')),
     make,
-    model: clean(row.Model),
-    trim: clean(row.Trim),
+    model: firstValue(row, 'Model'),
+    trim: firstValue(row, 'Trim'),
     price,
-    kilometres: numeric(row.Kilometres),
-    body: clean(row['Body Style']),
-    drivetrain: clean(row.Drivetrain),
-    transmission: clean(row.Transmission),
-    fuel: clean(row['Fuel Type']),
-    colour: clean(row['Exterior Colour']),
-    image: curatedImage(vin, clean(row['First Image URL'])),
-    sourceUrl: clean(row['Vehicle URL']),
+    kilometres: numeric(firstValue(row, 'Kilometres', 'Odometer (km)')),
+    body: firstValue(row, 'Body Style'),
+    drivetrain: firstValue(row, 'Drivetrain'),
+    transmission: firstValue(row, 'Transmission'),
+    fuel: firstValue(row, 'Fuel Type'),
+    colour: firstValue(row, 'Exterior Colour'),
+    image: curatedImage(vin, firstValue(row, 'First Image URL', 'Main Photo URL')),
+    sourceUrl: firstValue(row, 'Vehicle URL', 'Listing URL'),
     status: 'active',
-    updatedAt: clean(row['Last Synced']),
+    // The shared sheet's Pulled At value is the common feed-sync timestamp.
+    // Site Updated is vehicle-specific and must not be used to certify a
+    // complete daily inventory read.
+    updatedAt: firstValue(row, 'Last Synced', 'Pulled At'),
+    description: firstValue(row, 'Description'),
   };
 }
 export function parseInventory(csv: string): Vehicle[] {
