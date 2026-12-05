@@ -1,5 +1,13 @@
 # Used inventory image audit — 26 September 2026
 
+## 5 December 2026: shared-sheet image repair
+
+The replacement feed supplies default-size `cb…` CDN URLs. The existing reader accepted only `mb…`, `s8…` and `cba…`, so previously approved photos were discarded. The shared photo helper now accepts `cb…` and converts it to the full-size `cba…` variant while preserving the cache token, dealer ID, vehicle ID and filename. Cards and thumbnails continue using `s8` and `mb` sizes.
+
+Reviewed 48 candidate photos for 12 current vehicles without approved angles. Added approvals for 11 vehicles, including a Tiguan whose photos were previously missing. Canyon rear angles and the 2026 Tiguan's dealer-plate angles remain excluded. The second 2025 Atlas (VIN ending 544829) returned the same candidate photos as the one ending 524996; its photos remain withheld pending source verification. Vehicles with blank photo fields continue to show the placeholder. This change does not invent photos or approve a generic missing-photo graphic.
+
+Regression tests cover the new URL format, card/thumbnail sizes, legacy variants and rejection of invalid hosts and paths.
+
 The public used-inventory feed contained 43 active vehicles, including 30 Volkswagens. Every vehicle is included in DrivePEI's inventory and sitemap.
 
 The feed's `mb` image URLs are only 380 × 285 pixels. For VINs with genuine photos, DrivePEI serves the source CDN's matching `cba` version at 1200 × 900 pixels on vehicle detail pages. Inventory cards use the 800 × 600 `s8` version; gallery thumbnails use `mb` to avoid downloading full-size images for small buttons.

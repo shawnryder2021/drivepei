@@ -3,6 +3,7 @@ import { parse } from 'csv-parse/sync';
 import snapshot from './inventory-snapshot.json';
 import photoPolicy from './photo-policy.json';
 import { query } from './store';
+import { photoAtAngle } from './inventory-photos';
 
 import { type Vehicle } from './vehicle';
 export { money, number, slugFor, vehicleTitle } from './vehicle';
@@ -15,28 +16,6 @@ const clean = (value: string) => String(value || '').trim();
 const firstValue = (row: Record<string, string>, ...keys: string[]) =>
   keys.map((key) => clean(row[key])).find(Boolean) || '';
 const approvedPhotos = photoPolicy as Record<string, number[]>;
-function photoAtAngle(raw: string, angle: number) {
-  try {
-    const url = new URL(raw);
-    const parts = url.pathname.split('/');
-    if (
-      url.protocol !== 'https:' ||
-      url.hostname !== 'imagescdn.d2cmedia.ca' ||
-      !/^(mb|s8|cba)[a-z0-9]+$/i.test(parts[1] || '') ||
-      !/^\d+$/.test(parts[2] || '') ||
-      !/^\d+$/.test(parts[3] || '') ||
-      !/^\d+$/.test(parts[4] || '') ||
-      !parts[5]
-    ) return '';
-    parts[1] = parts[1].replace(/^(mb|s8|cba)/i, 'cba');
-    parts[4] = String(angle);
-    url.pathname = parts.join('/');
-    url.search = '';
-    return url.toString();
-  } catch {
-    return '';
-  }
-}
 function curatedImage(vin: string, raw: string) {
   const first = approvedPhotos[vin]?.[0];
   return first ? photoAtAngle(raw, first) : '';
