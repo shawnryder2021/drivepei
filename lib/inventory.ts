@@ -5,7 +5,7 @@ import photoPolicy from './photo-policy.json';
 import { query } from './store';
 import { photoAtAngle } from './inventory-photos';
 
-import { type Vehicle } from './vehicle';
+import { type Vehicle, fuelForModel } from './vehicle';
 export { money, number, slugFor, vehicleTitle } from './vehicle';
 export type { Vehicle } from './vehicle';
 export const FEED_URL =
@@ -44,7 +44,7 @@ export function normalizeRow(row: Record<string, string>): Vehicle | null {
     body: firstValue(row, 'Body Style'),
     drivetrain: firstValue(row, 'Drivetrain'),
     transmission: firstValue(row, 'Transmission'),
-    fuel: firstValue(row, 'Fuel Type'),
+    fuel: fuelForModel(make, firstValue(row, 'Model'), firstValue(row, 'Fuel Type')),
     colour: firstValue(row, 'Exterior Colour'),
     image: curatedImage(vin, firstValue(row, 'First Image URL', 'Main Photo URL')),
     sourceUrl: firstValue(row, 'Vehicle URL', 'Listing URL'),

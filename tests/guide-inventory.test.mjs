@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { selectGuideVehicles } from '../lib/guide-inventory.ts';
+import { fuelForModel } from '../lib/vehicle.ts';
+
+test('blank fuel on ID.4 rows is resolved without guessing other powertrains', () => {
+  assert.equal(fuelForModel('Volkswagen', 'ID.4', ''), 'Electric');
+  assert.equal(fuelForModel('Volkswagen', 'Tiguan', ''), '');
+  assert.equal(fuelForModel('Honda', 'CR-V', 'Hybrid'), 'Hybrid');
+});
 
 const vehicle = (vin, model, overrides = {}) => ({ vin, model, make: 'Volkswagen', body: 'SUV', price: 20000, status: 'active', image: 'https://example.com/photo.jpg', ...overrides });
 const stock = [vehicle('t1', 'Tiguan'), vehicle('t2', 'Tiguan'), vehicle('a', 'Atlas'), vehicle('c', 'Atlas Cross Sport'), vehicle('x', 'Taos')];

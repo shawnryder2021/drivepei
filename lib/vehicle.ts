@@ -25,6 +25,13 @@ export const money = (n: number) =>
     currency: 'CAD',
     maximumFractionDigits: 0,
   }).format(n);
+
+export function fuelForModel(make: string, model: string, fuel: string) {
+  if (fuel.trim()) return fuel.trim();
+  // The shared sheet omits fuel on ID.4 rows. This model is exclusively electric;
+  // leave other unknown powertrains blank rather than guessing from trim text.
+  return make.toLowerCase() === 'volkswagen' && model.toLowerCase() === 'id.4' ? 'Electric' : '';
+}
 export const number = (n: number) => new Intl.NumberFormat('en-CA').format(n);
 export function slugFor(v: Vehicle) {
   return `${v.year}-${v.make}-${v.model}-${v.vin}`

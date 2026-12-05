@@ -12,4 +12,6 @@ Added in-article inbound links from six relevant established guides and maintena
 
 Sources checked during drafting: Government of PEI electric-vehicle/charging information, its ownership-transfer and MVI pages, the federal Office of Consumer Affairs vehicle-buying guidance, Transport Canada recall guidance and the Halifax/Next Ride EV question sheet. No incentive amounts, electricity prices, tax savings, charger availability or fixed winter-range claims are assumed. Suggested planning steps are editorial advice, not first-hand road-test claims or vehicle-specific guarantees.
 
+The sheet currently leaves fuel blank for its Volkswagen ID.4 rows. The reader resolves only that exclusively electric model to Electric, based on Volkswagen Canada's 2023/2024 buyer guides; other unknown fuel fields stay blank. This makes the EV search and article cards useful for today's actual stock without inferring drivetrain, battery size or range.
+
 Validation: automated route coverage, EV stale/empty/powertrain selection tests, production build, rendered metadata/FAQ/schema and live sitemap checks. Review Search Console impressions and non-brand clicks for these URLs after indexing, alongside inventory visits and successful inquiry events. Publishing does not establish indexing or ranking.
