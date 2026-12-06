@@ -2,6 +2,7 @@ import type { Vehicle } from './vehicle';
 
 // Keep topic-specific guides scoped even when their matching inventory sells out.
 export const guideInventoryTopics: Record<string, string> = {
+  'family-used-suv-pei': 'suvs',
   'buying-used-electric-car-pei': 'electric',
   'first-used-car-pei': 'budget',
   'used-taos-vs-tiguan-pei': 'taos-tiguan',

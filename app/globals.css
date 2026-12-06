@@ -2354,3 +2354,17 @@ h2 em {
 .buyer-faq > div { border-top: 1px solid #d5e2e7; padding-top: 20px; margin-top: 20px; }
 .buyer-faq h3 { font-size: 20px; line-height: 1.4; margin-bottom: 10px; }
 .landing-copy, .guide-article { min-width: 0; }
+.shortlist-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 24px 0; }
+.shortlist-actions p, .shortlist-actions label { flex-basis: 100%; }
+.share-url { display: block; width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #b5c7d1; }
+.change-label { padding: 12px 16px; background: #edf5f4; color: var(--navy); font-weight: 600; }
+.budget-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 28px 0; }
+.budget-scenario { min-width: 0; padding: 28px; border: 1px solid #d5e2e7; border-radius: 8px; }
+.budget-scenario label { display: block; margin-top: 18px; font-weight: 600; }
+.budget-scenario label small { display: block; font-weight: 400; color: #456072; }
+.budget-scenario input, .budget-scenario select { width: 100%; padding: 12px; margin-top: 7px; border: 1px solid #b5c7d1; border-radius: 3px; background: white; color: #17354b; font: inherit; }
+.budget-result { margin-top: 24px; padding: 22px; background: #edf5f4; }
+.budget-result strong { display: block; font-size: 25px; }
+.trade-checklist label { display: flex; align-items: start; gap: 12px; padding: 15px 0; border-bottom: 1px solid #d5e2e7; }
+.trade-checklist input { margin-top: 5px; flex: 0 0 auto; }
+@media (max-width: 700px) { .budget-grid { grid-template-columns: 1fr; } .budget-scenario { padding: 20px; } }

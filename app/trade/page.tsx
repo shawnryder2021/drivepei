@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { LeadForm } from '@/components/LeadForm';
 export const metadata: Metadata = {
   title: 'Sell or Trade Your Vehicle in PEI',
@@ -36,6 +37,8 @@ export default function Trade() {
               request.
             </p>
             <div className="help-list">
+              <p><Link href="/trade-in-preparation-pei">Use the trade-in preparation checklist →</Link></p>
+              <p><Link href="/guides/trade-financed-car-pei">Still have a loan? Prepare the payout and equity questions →</Link></p>
               <p>
                 <strong>Have the basics handy:</strong> year, make, model and
                 approximate kilometres.

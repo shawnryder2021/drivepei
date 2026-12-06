@@ -8,8 +8,8 @@ import { photoAtAngle } from './inventory-photos';
 import { type Vehicle, fuelForModel } from './vehicle';
 export { money, number, slugFor, vehicleTitle } from './vehicle';
 export type { Vehicle } from './vehicle';
-export const FEED_URL =
-  'https://docs.google.com/spreadsheets/d/1ZYKIN7byxU3oGvCnLUtpOoLIlwxJ_0wdrP3YICoVWxQ/gviz/tq?tqx=out:csv&sheet=Used%20Inventory';
+import { FEED_URL } from './inventory-feed-source';
+export { FEED_URL } from './inventory-feed-source';
 const numeric = (value: string) =>
   Number(String(value || '').replace(/[^0-9.]/g, '')) || 0;
 const clean = (value: string) => String(value || '').trim();

@@ -103,6 +103,7 @@ export default async function Home() {
         Planning your search? Explore <Link href="/used-cars-charlottetown">used cars near Charlottetown</Link> or <Link href="/used-trucks-pei">used trucks in PEI</Link>, and read <Link href="/guides/pei-mvi-vs-prepurchase-inspection">what a PEI MVI does and does not cover</Link> before you visit.
       </p>
       <section className="section featured-section">
+        <nav className="guide-topic-shop" aria-label="More ways to shop"><Link href="/new-arrivals-pei">Newly recorded arrivals →</Link><Link href="/used-car-price-reductions-pei">Verified price reductions →</Link><Link href="/ownership-cost-calculator-pei">Plan ownership costs →</Link><Link href="/guides/family-used-suv-pei">Family SUV fit guide →</Link></nav>
         <div className="section-heading">
           <div>
             <span className="eyebrow">FRESH FROM THE LOT</span>

@@ -33,6 +33,7 @@ export default async function Used() {
       <section className="section inventory-section">
         <div className="container">
           <InventoryFreshness vehicles={vehicles} />
+          <nav className="guide-topic-shop" aria-label="Inventory shopping tools"><Link href="/new-arrivals-pei">Newly recorded arrivals →</Link><Link href="/used-car-price-reductions-pei">Recorded price reductions →</Link><Link href="/ownership-cost-calculator-pei">Compare running costs →</Link><Link href="/compare">Compare and share a shortlist →</Link></nav>
           <InventoryExplorer vehicles={vehicles} />
         </div>
       </section>

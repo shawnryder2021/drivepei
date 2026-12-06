@@ -1,4 +1,5 @@
 import { decemberGuides } from './guides-december.ts';
+import { shoppingGuides } from './guides-shopping.ts';
 
 export type GuideSection = {
   heading: string;
@@ -23,6 +24,7 @@ export type Guide = {
 };
 const date = '2026-09-25';
 export const guides: Guide[] = [
+...shoppingGuides,
 ...decemberGuides,
 {
   "slug": "used-taos-vs-tiguan-pei",

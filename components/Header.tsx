@@ -74,6 +74,8 @@ export function Footer() {
         <div>
           <h3>Find your drive</h3>
           <Link href="/used">Shop used vehicles</Link>
+          <Link href="/new-arrivals-pei">Newly recorded arrivals</Link>
+          <Link href="/used-car-price-reductions-pei">Verified price reductions</Link>
           <Link href="/compare">Compare vehicles</Link>
           <Link href="/used-suvs-pei">Used SUVs PEI</Link>
           <Link href="/used-awd-pei">Used AWD PEI</Link>
@@ -97,6 +99,8 @@ export function Footer() {
           </Link>
           <Link href="/car-finder">Car Finder</Link>
           <Link href="/trade">Sell or trade</Link>
+          <Link href="/trade-in-preparation-pei">Trade-in checklist</Link>
+          <Link href="/ownership-cost-calculator-pei">Ownership-cost calculator</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/alerts">Inventory alerts</Link>
         </div>

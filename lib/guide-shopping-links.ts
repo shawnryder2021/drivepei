@@ -1,6 +1,12 @@
 // In-article paths from each guide to relevant live inventory. Query links use
 // the filters on /used; category pages keep their own canonical URLs.
 export const guideFurtherReading: Record<string, { label: string; href: string }[]> = {
+  'used-suv-buying-guide-pei': [{ label: 'Test child-seat, stroller and family fit', href: '/guides/family-used-suv-pei' }],
+  'used-tiguan-vs-atlas-pei': [{ label: 'Bring a family SUV fit checklist', href: '/guides/family-used-suv-pei' }],
+  'trade-in-equity-explained': [{ label: 'Prepare a financed trade and its documents', href: '/guides/trade-financed-car-pei' }],
+  'used-car-test-drive-checklist-pei': [{ label: 'Resolve warning-light questions before buying', href: '/guides/used-car-warning-lights-pei' }],
+  'first-used-car-pei': [{ label: 'Prepare your PEI insurance quote questions', href: '/guides/used-car-insurance-pei' }],
+  'pei-used-car-registration-transfer': [{ label: 'Plan a purchase when you are new to PEI', href: '/guides/buying-car-new-to-pei' }],
   'buying-a-used-hybrid-in-pei': [{ label: 'Compare battery-electric ownership and charging on PEI', href: '/guides/buying-used-electric-car-pei' }],
   'used-car-winter-readiness-pei': [{ label: 'Plan used-EV winter trips and charging', href: '/guides/buying-used-electric-car-pei' }],
   'buying-a-used-car-in-pei': [{ label: 'Build a first-car shortlist and viewing plan', href: '/guides/first-used-car-pei' }],
@@ -16,6 +22,11 @@ export type GuideShoppingLinks = {
 };
 
 export const guideShoppingLinks: Record<string, GuideShoppingLinks> = {
+  'family-used-suv-pei': { afterSection: 1, intro: 'Try your family equipment in', links: [{ label: 'current used SUVs', href: '/used-suvs-pei' }, { label: 'Atlas-family listings', href: '/used-volkswagen-atlas-pei' }] },
+  'used-car-insurance-pei': { afterSection: 1, intro: 'Request VIN-specific quotes for', links: [{ label: 'Charlottetown used inventory', href: '/used-cars-charlottetown' }, { label: 'vehicles under $25,000', href: '/used-cars-under-25000-pei' }] },
+  'trade-financed-car-pei': { afterSection: 1, intro: 'Compare the complete replacement deal for', links: [{ label: 'current used vehicles', href: '/used' }, { label: 'vehicles under $25,000', href: '/used-cars-under-25000-pei' }] },
+  'used-car-warning-lights-pei': { afterSection: 1, intro: 'Ask about inspection and service records on', links: [{ label: 'current used SUVs', href: '/used-suvs-pei' }, { label: 'Charlottetown listings', href: '/used-cars-charlottetown' }] },
+  'buying-car-new-to-pei': { afterSection: 1, intro: 'Build a local shortlist from', links: [{ label: 'Charlottetown listings', href: '/used-cars-charlottetown' }, { label: 'inventory for Summerside shoppers', href: '/used-cars-summerside-pei' }] },
   'buying-used-electric-car-pei': { afterSection: 1, intro: 'Compare charging needs and running costs against', links: [{ label: 'current electric listings', href: '/used?q=Electric' }, { label: 'hybrid inventory matches', href: '/used?q=Hybrid' }] },
   'first-used-car-pei': { afterSection: 1, intro: 'Build a realistic first-car shortlist from', links: [{ label: 'vehicles under $25,000', href: '/used-cars-under-25000-pei' }, { label: 'current Jetta listings', href: '/used-volkswagen-jetta-pei' }] },
   'used-car-maintenance-budget-pei': { afterSection: 1, intro: 'Request records and compare ownership costs for', links: [{ label: 'current used SUVs', href: '/used-suvs-pei' }, { label: 'vehicles under $25,000', href: '/used-cars-under-25000-pei' }] },

@@ -8,6 +8,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     '/',
     '/used',
+    '/new-arrivals-pei',
+    '/used-car-price-reductions-pei',
+    '/ownership-cost-calculator-pei',
+    '/trade-in-preparation-pei',
     '/finance',
     '/car-finder',
     '/trade',

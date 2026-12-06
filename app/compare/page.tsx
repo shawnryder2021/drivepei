@@ -20,7 +20,7 @@ export default async function ComparePage() {
       <section className="section"><div className="container">
         <InventoryFreshness vehicles={vehicles} />
         <CompareVehicles vehicles={vehicles} />
-        <p className="fine-print">Your comparison is saved only in this browser. Prices exclude applicable taxes and fees. <Link href="/guides/questions-to-ask-about-used-car-listing-pei">Read questions to ask about a listing →</Link></p>
+        <p className="fine-print">Saved picks stay in your browser. Anyone with a shared link can view the selected VINs and their current listing information; no shopper contact details are included. Shared links do not preserve an old price or reserve a vehicle. Prices exclude applicable taxes and fees. <Link href="/guides/questions-to-ask-about-used-car-listing-pei">Read questions to ask about a listing →</Link></p>
       </div></section>
     </main>
   );

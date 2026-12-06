@@ -1,0 +1,7 @@
+'use client';
+import { useState } from 'react';
+const items = ['Confirm year, make, model, VIN and current kilometres.', 'Gather available service records and note known concerns.', 'Identify the keys, accessories and extra wheels included.', 'Ask your lender for a current payout if financing remains.', 'Confirm what documents and appointment arrangements the team requires.', 'Review the written trade value and any conditions after inspection.', 'Compare the full replacement deal, including any equity or shortfall.', 'Before handover, remove belongings and personal information using the vehicle instructions.', 'Keep copies of the agreed sale, transfer and any loan-settlement documents.'];
+export function TradeChecklist() {
+  const [checked, setChecked] = useState<string[]>([]);
+  return <div className="trade-checklist"><p role="status">{checked.length} of {items.length} items reviewed. Progress stays on this page and resets on reload.</p>{items.map(item => <label key={item}><input type="checkbox" checked={checked.includes(item)} onChange={event => setChecked(event.target.checked ? [...checked, item] : checked.filter(value => value !== item))} /><span>{item}</span></label>)}<p>Checking an item records your review; it does not establish an appraisal, approval or completed transfer.</p><button type="button" className="compare-remove" onClick={() => setChecked([])}>Reset checklist</button></div>;
+}
